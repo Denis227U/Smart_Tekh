@@ -13,6 +13,7 @@ export const useMobilePanel = ({
   const modalRef = useRef<HTMLDialogElement>(null);
   const backdropRef = useRef<HTMLDivElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
   const triggerRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
   const lastFocusedTrigger = useRef<HTMLElement | null>(null);
   const lastScrollTop = useRef(0);
@@ -162,7 +163,11 @@ export const useMobilePanel = ({
     if (isOpen) {
       // Ensures DOM is updated before focusing
       const raf = requestAnimationFrame(() => {
-        closeBtnRef.current?.focus();
+        if (activePanelId === 'search') {
+          searchInputRef.current?.focus();
+        } else {
+          closeBtnRef.current?.focus();
+        }
       });
       return () => cancelAnimationFrame(raf);
     }
@@ -205,6 +210,7 @@ export const useMobilePanel = ({
     modalRef,
     backdropRef,
     closeBtnRef,
+    searchInputRef,
     triggerRefs,
     lastFocusedTrigger,
     handleTriggerClick,

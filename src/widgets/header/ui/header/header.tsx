@@ -1,6 +1,6 @@
 import { Suspense } from 'react';
 import { InfoMenu } from '@/src/widgets/header/ui/info-menu/info-menu';
-import { SearchTrigger } from '@/src/features/search';
+import { SearchModal, SearchTrigger } from '@/src/features/product-search';
 import { NAVIGATION_ITEMS } from '@/src/shared/config';
 import { Loader, Logo } from '@/src/shared/ui/common';
 import { AuthStatus } from '../auth-status/auth-status';
@@ -26,6 +26,7 @@ export const Header = async ({ catalog }: { catalog: React.ReactNode }) => {
         authStatus={<AuthStatus />}
       />
 
+      <SearchModal />
       <MobilePanel />
     </>
   );

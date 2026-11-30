@@ -1,0 +1,36 @@
+dialog.searchModal {
+  top: 0;
+  left: 0;
+  transform: translateY(-100%);
+  max-width: 100%;
+  width: 100%;
+  border-radius: 0;
+  background-color: var(--color-white);
+  overflow: visible;
+
+  &:global(.isOpen),
+  &[class*='isOpen'] {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  &[class*='isClosing'] {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+}
+
+.searchBody {
+  padding: 0;
+}
+
+.wrapper {
+  width: 100%;
+  background-color: var(--color-white);
+  padding-block: 16px 15px;
+  border-bottom: var(--border-width-s) solid var(--color-gray-30);
+
+  @include mobile {
+    padding-block: 14px;
+  }
+}

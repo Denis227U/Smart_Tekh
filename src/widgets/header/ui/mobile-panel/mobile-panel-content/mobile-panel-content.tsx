@@ -2,6 +2,7 @@
 
 import { usePathname } from 'next/navigation';
 import { createPortal } from 'react-dom';
+import { ProductSearchBox } from '@/src/features/product-search';
 import type { CategoryDto } from '@/src/entities/category';
 import { cn } from '@/src/shared/lib';
 import { Button } from '@/src/shared/ui/client';
@@ -10,7 +11,6 @@ import { PANEL_BUTTONS } from '../../../model/constants';
 import { useMobilePanel } from '../../../model/use-mobile-panel';
 import { MobileCategories } from './mobile-categories';
 import { MobileMore } from './mobile-more';
-import { MobileSearch } from './mobile-search';
 import s from './mobile-panel-content.module.scss';
 
 export const MobilePanel = ({ categories }: { categories: CategoryDto[] }) => {
@@ -21,6 +21,7 @@ export const MobilePanel = ({ categories }: { categories: CategoryDto[] }) => {
     modalRef,
     backdropRef,
     closeBtnRef,
+    searchInputRef,
     handleTriggerClick,
     setActivePanelId,
     handleCloseModalOnLinkClick,
@@ -101,7 +102,6 @@ export const MobilePanel = ({ categories }: { categories: CategoryDto[] }) => {
             title='Закрыть панель'
             aria-label='Закрыть панель'
             onClick={() => setActivePanelId(null)}
-            autoFocus
           >
             &times;
           </Button>
@@ -132,7 +132,13 @@ export const MobilePanel = ({ categories }: { categories: CategoryDto[] }) => {
             id='mobile-panel-search'
             aria-labelledby='mobile-panel-trigger-search'
           >
-            <MobileSearch />
+            {activePanelId === 'search' && (
+              <ProductSearchBox
+                variant='mobile'
+                onNavigate={() => setActivePanelId(null)}
+                inputRef={searchInputRef}
+              />
+            )}
           </div>
 
           <div
