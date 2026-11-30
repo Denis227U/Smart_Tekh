@@ -4,7 +4,10 @@ export const ROUTES = {
     MODAL: (mode: 'signin' | 'register') => `/auth-modal?mode=${mode}`,
     PAGE: (mode: 'signin' | 'register') => `/auth?mode=${mode}`,
   },
-  CATEGORY: (category: string) => `/catalog/${category}`,
+  CATALOG: {
+    INDEX: '/catalog',
+    CATEGORY: (category: string) => `/catalog/${category}`,
+  },
   PRODUCT: (category: string, product: string) =>
     `/product/${category}/${product}`,
   PROFILE: {

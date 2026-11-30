@@ -17,7 +17,7 @@ export const CategoryItem = ({
   className,
   align,
 }: CategoryItemProps) => {
-  const href = ROUTES.CATEGORY(category.slug);
+  const href = ROUTES.CATALOG.CATEGORY(category.slug);
 
   const [imgSrc, setImgSrc] = useState(
     category.icon ? getAssetUrl(category.icon) : defaultIcon,
