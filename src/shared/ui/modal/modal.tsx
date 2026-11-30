@@ -1,6 +1,6 @@
 'use client';
 
-import { type ReactNode } from 'react';
+import { RefObject, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { cn } from '@/src/shared/lib';
 import { Button } from '@/src/shared/ui/button';
@@ -14,18 +14,22 @@ export function Modal({
   'aria-labelledby': ariaLabelledby,
   'aria-label': ariaLabel,
   className,
+  bodyClassName,
   showCloseButton = true,
-  closeButtonLabel,
+  closeButtonLabel = 'Закрыть модальное окно',
   title,
+  initialFocusRef,
 }: {
   children: ReactNode;
   onClose: VoidFunction;
   'aria-labelledby'?: string;
   'aria-label'?: string;
   className?: string;
+  bodyClassName?: string;
   showCloseButton?: boolean;
   closeButtonLabel?: string;
   title?: string;
+  initialFocusRef?: RefObject<HTMLElement | null>;
 }) {
   const {
     dialogRef,
@@ -34,7 +38,11 @@ export function Modal({
     handleContentClick,
     handleBackdropClick,
     handleTransitionClose,
-  } = useModal({ cb: onClose, closeBtnClassName: s.closeBtn });
+  } = useModal({
+    cb: onClose,
+    closeBtnClassName: s.closeBtn,
+    initialFocusRef,
+  });
 
   const dialogElement = (
     <dialog
@@ -75,7 +83,7 @@ export function Modal({
           </header>
         )}
 
-        <div className={s.body}>{children}</div>
+        <div className={cn(s.body, bodyClassName)}>{children}</div>
       </div>
     </dialog>
   );

@@ -6,6 +6,7 @@ export const ROUTES = {
   },
   CATALOG: {
     INDEX: '/catalog',
+    SEARCH: (query: string) => `/catalog?q=${encodeURIComponent(query)}`,
     CATEGORY: (category: string) => `/catalog/${category}`,
   },
   PRODUCT: (category: string, product: string) =>
