@@ -1,4 +1,4 @@
-import { SearchTrigger } from '@/src/features/search';
+import { SearchModal, SearchTrigger } from '@/src/features/product-search';
 import { Logo } from '@/src/shared/ui/common';
 import { AuthStatus } from '../auth-status/auth-status';
 import { Contacts } from '../contacts/contacts';
@@ -18,6 +18,7 @@ export const CondensedHeader = async () => {
         isCondensed
       />
 
+      <SearchModal />
       <MobilePanel />
     </>
   );

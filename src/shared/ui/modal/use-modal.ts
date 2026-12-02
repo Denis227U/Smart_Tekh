@@ -1,12 +1,14 @@
-import { useCallback, useEffect, useRef } from 'react';
+import { RefObject, useCallback, useEffect, useRef } from 'react';
 import { useModalTransition } from '@/src/shared/ui/modal/use-modal-transition';
 
 export const useModal = ({
   cb,
   closeBtnClassName,
+  initialFocusRef,
 }: {
   cb: VoidFunction;
   closeBtnClassName: string;
+  initialFocusRef?: RefObject<HTMLElement | null>;
 }) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
@@ -40,13 +42,17 @@ export const useModal = ({
     startAnimation();
 
     // Set focus to the close button or dialog (A11y)
-    const closeBtn = dialog.querySelector(
-      `.${closeBtnClassName}`,
-    ) as HTMLElement | null;
-    if (closeBtn) {
-      closeBtn.focus({ preventScroll: true });
+    if (initialFocusRef?.current) {
+      initialFocusRef.current.focus({ preventScroll: true });
     } else {
-      dialog.focus({ preventScroll: true });
+      const closeBtn = dialog.querySelector(
+        `.${closeBtnClassName}`,
+      ) as HTMLElement | null;
+      if (closeBtn) {
+        closeBtn.focus({ preventScroll: true });
+      } else {
+        dialog.focus({ preventScroll: true });
+      }
     }
 
     return () => {
@@ -55,7 +61,7 @@ export const useModal = ({
       }
       clearAnimation();
     };
-  }, [startAnimation, clearAnimation, closeBtnClassName]);
+  }, [startAnimation, clearAnimation, closeBtnClassName, initialFocusRef]);
 
   // Close on Esc (A11y)
   useEffect(() => {

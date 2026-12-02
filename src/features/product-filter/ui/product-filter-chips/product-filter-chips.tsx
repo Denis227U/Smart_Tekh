@@ -32,14 +32,21 @@ const ActiveChip = ({
 };
 
 export const ProductFilterChips = () => {
-  const { filters, setPriceRange, removeCharacteristicGroup, clearAllFilters } =
-    useCatalogParams();
+  const {
+    filters,
+    setFilter,
+    setPriceRange,
+    removeCharacteristicGroup,
+    clearAllFilters,
+  } = useCatalogParams();
 
+  const trimmedQuery = filters.query.trim();
+  const hasSearchQuery = trimmedQuery.length > 0;
   const hasActiveCharacteristics = filters.characteristics.length > 0;
   const hasPriceMin = filters.priceMin !== undefined && filters.priceMin !== '';
   const hasPriceMax = filters.priceMax !== undefined && filters.priceMax !== '';
   const hasActiveFilters =
-    hasActiveCharacteristics || hasPriceMin || hasPriceMax;
+    hasSearchQuery || hasActiveCharacteristics || hasPriceMin || hasPriceMax;
 
   if (!hasActiveFilters) return null;
 
@@ -49,6 +56,14 @@ export const ProductFilterChips = () => {
       aria-label='Активные фильтры'
     >
       <ul className={s.list}>
+        {hasSearchQuery && (
+          <ActiveChip
+            name='Поиск'
+            value={`«${trimmedQuery}»`}
+            onClose={() => setFilter('query', '')}
+          />
+        )}
+
         {hasPriceMin && (
           <ActiveChip
             name='Цена от'

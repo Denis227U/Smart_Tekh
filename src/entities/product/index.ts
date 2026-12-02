@@ -2,6 +2,7 @@ export { ProductCard } from './ui/product-card/product-card';
 export { ProductCommentsCount } from './ui/product-comments-count/product-comments-count';
 
 export { isValidSort } from './lib/sort';
+export { buildProductSearchCondition } from './lib/build-product-search-condition';
 
 export { useCatalogParams } from './model/catalog-params-context';
 export { CatalogParamsProvider } from './model/catalog-params-provider';
@@ -12,3 +13,4 @@ export type {
   ProductImageDto,
   ProductCharacteristicDto,
 } from './model/types.ts';
+export { DEFAULT_PRODUCTS_PER_PAGE } from './model/constants';

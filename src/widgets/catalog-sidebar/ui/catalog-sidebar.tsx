@@ -7,8 +7,8 @@ import type { ProductFilters } from '@/src/entities/product';
 import { CatalogSidebarContent } from './catalog-sidebar-content/catalog-sidebar-content';
 import { CatalogSidebarSkeleton } from './catalog-sidebar-skeleton/catalog-sidebar-skeleton';
 
-const CatalogSidebarAsync = async ({ categorySlug }: ProductFilters) => {
-  const priceRange = await getProductPriceRangeByCategory(categorySlug);
+const CatalogSidebarAsync = async ({ categorySlug, query }: ProductFilters) => {
+  const priceRange = await getProductPriceRangeByCategory(categorySlug, query);
 
   if (!categorySlug) {
     return <CatalogSidebarContent priceRange={priceRange} />;
@@ -25,10 +25,13 @@ const CatalogSidebarAsync = async ({ categorySlug }: ProductFilters) => {
   );
 };
 
-export const CatalogSidebar = ({ categorySlug }: ProductFilters) => {
+export const CatalogSidebar = ({ categorySlug, query }: ProductFilters) => {
   return (
     <Suspense fallback={<CatalogSidebarSkeleton />}>
-      <CatalogSidebarAsync categorySlug={categorySlug} />
+      <CatalogSidebarAsync
+        categorySlug={categorySlug}
+        query={query}
+      />
     </Suspense>
   );
 };

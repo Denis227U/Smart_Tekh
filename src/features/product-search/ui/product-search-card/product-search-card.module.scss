@@ -1,0 +1,128 @@
+.card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: var(--border-radius);
+  text-decoration: none;
+  color: inherit;
+  transition: background-color var(--transition-duration) ease;
+
+  @include hover {
+    background-color: var(--color-gray-40);
+
+    .title {
+      color: var(--color-hover);
+    }
+  }
+
+  &:focus-visible {
+    background-color: var(--color-gray-40);
+    outline: none;
+
+    .title {
+      color: var(--color-hover);
+    }
+  }
+
+  @include mobile-s {
+    padding: 8px;
+    gap: 10px;
+  }
+}
+
+.imageWrapper {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  background-color: var(--color-white);
+  border: var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  @include mobile-s {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.placeholder {
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-gray-40);
+}
+
+.info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.title {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: var(--line-height-base);
+  color: var(--color-black);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color var(--transition-duration) ease;
+
+  @include mobile-s {
+    font-size: 13px;
+  }
+}
+
+.brand {
+  font-size: 12px;
+  line-height: 1.2;
+  color: var(--color-gray-10);
+}
+
+.prices {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  margin-left: 8px;
+}
+
+.price {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-black);
+  white-space: nowrap;
+
+  @include mobile-s {
+    font-size: 13px;
+  }
+}
+
+.oldPrice {
+  font-size: 12px;
+  line-height: 1.2;
+  color: var(--color-gray-10);
+  text-decoration: line-through;
+  white-space: nowrap;
+}
+
+.highlight {
+  background-color: var(--color-blue-70);
+  color: var(--color-blue-40);
+  font-weight: 600;
+  border-radius: 2px;
+  padding-inline: 2px;
+}
