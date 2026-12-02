@@ -1,5 +1,6 @@
 import { cacheLife, cacheTag } from 'next/cache';
-import { prisma } from '@/src/shared/api';
+import { buildProductSearchCondition } from '@/src/entities/product';
+import { prisma, type PrismaProductWhereInput } from '@/src/shared/api';
 import { PriceRange } from '../model/types';
 
 /**
@@ -9,6 +10,7 @@ import { PriceRange } from '../model/types';
  */
 export async function getProductPriceRangeByCategory(
   categorySlug?: string,
+  query?: string,
 ): Promise<PriceRange> {
   'use cache';
   cacheLife('days');
@@ -18,11 +20,19 @@ export async function getProductPriceRangeByCategory(
   }
   cacheTag(...tags);
 
-  const where = categorySlug
-    ? {
-        category: { slug: categorySlug },
-      }
-    : {};
+  const conditions: PrismaProductWhereInput[] = [];
+
+  if (categorySlug) {
+    conditions.push({ category: { slug: categorySlug } });
+  }
+
+  const searchWhere = buildProductSearchCondition(query);
+  if (searchWhere) {
+    conditions.push(searchWhere);
+  }
+
+  const where: PrismaProductWhereInput =
+    conditions.length > 0 ? { AND: conditions } : {};
 
   const aggregations = await prisma.product.aggregate({
     where,

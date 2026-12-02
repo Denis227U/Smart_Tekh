@@ -9,6 +9,7 @@ export interface CatalogParams {
   characteristics: CharacteristicFilter[];
   sort: string;
   page: number;
+  query: string;
 }
 
 interface CatalogParamsContextValue {

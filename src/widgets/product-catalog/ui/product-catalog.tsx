@@ -1,5 +1,6 @@
 import { Suspense } from 'react';
 import type { ProductFilters } from '@/src/entities/product';
+import { DEFAULT_PRODUCTS_PER_PAGE } from '@/src/entities/product';
 import { getProductsByFilters } from '@/src/entities/product/server';
 import { getCurrentUser } from '@/src/entities/user/server';
 import { ProductCatalogContent } from './product-catalog-content/product-catalog-content';
@@ -13,14 +14,18 @@ const ProductCatalogAsync = async ({
   characteristics,
   page,
   sort,
+  query,
+  perPage = DEFAULT_PRODUCTS_PER_PAGE,
 }: ProductFilters) => {
   const { products, pagination } = await getProductsByFilters({
     categorySlug,
     priceMin,
     priceMax,
     characteristics,
-    page,
     sort,
+    page,
+    perPage,
+    query,
   });
 
   const user = await getCurrentUser();

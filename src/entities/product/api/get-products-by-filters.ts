@@ -1,10 +1,12 @@
 import { cacheLife, cacheTag } from 'next/cache';
 import { prisma } from '@/src/shared/api';
 import type {
-  ProductOrderByWithRelationInput,
-  ProductWhereInput,
-} from '@/src/shared/api/prisma/generated/models';
+  PrismaProductOrderByWithRelationInput,
+  PrismaProductWhereInput,
+} from '@/src/shared/api';
+import { buildProductSearchCondition } from '../lib/build-product-search-condition';
 import { mapToProductDto } from '../lib/map-to-product-dto';
+import { DEFAULT_PRODUCTS_PER_PAGE } from '../model/constants';
 import type { Pagination, ProductDto, ProductFilters } from '../model/types';
 
 export const getProductsByFilters = async (
@@ -17,12 +19,13 @@ export const getProductsByFilters = async (
 
   const {
     categorySlug,
+    query,
     priceMin,
     priceMax,
     characteristics = [],
     sort = 'newest',
     page = 1,
-    perPage = 9,
+    perPage = DEFAULT_PRODUCTS_PER_PAGE,
   } = filters;
 
   cacheLife('hours');
@@ -31,7 +34,7 @@ export const getProductsByFilters = async (
     categorySlug ? `catalog-products-${categorySlug}` : 'catalog-products-all',
   );
 
-  const conditions: ProductWhereInput[] = [];
+  const conditions: PrismaProductWhereInput[] = [];
 
   // 1. Filter by category
   if (categorySlug) {
@@ -65,11 +68,17 @@ export const getProductsByFilters = async (
     }
   });
 
-  const where: ProductWhereInput =
+  // Search query
+  const searchWhere = buildProductSearchCondition(query);
+  if (searchWhere) {
+    conditions.push(searchWhere);
+  }
+
+  const where: PrismaProductWhereInput =
     conditions.length > 0 ? { AND: conditions } : {};
 
   // Sorting
-  let orderBy: ProductOrderByWithRelationInput;
+  let orderBy: PrismaProductOrderByWithRelationInput;
   switch (sort) {
     case 'price_asc':
       orderBy = { price: 'asc' };

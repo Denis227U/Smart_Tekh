@@ -24,7 +24,24 @@ export const CatalogPage = ({
 }) => {
   return (
     <>
-      <PageHeader title='Каталог' />
+      <RoutePropsResolver
+        params={params}
+        searchParams={searchParams}
+        fallback={<PageHeader title='Каталог' />}
+      >
+        {({ searchParams: resolvedSearchParams }) => {
+          const query =
+            typeof resolvedSearchParams.q === 'string'
+              ? resolvedSearchParams.q.trim()
+              : undefined;
+
+          const pageTitle = query
+            ? `Поиск товаров по запросу «${query}»`
+            : 'Каталог';
+
+          return <PageHeader title={pageTitle} />;
+        }}
+      </RoutePropsResolver>
 
       <Container className={s.container}>
         <Suspense fallback={<CatalogPageSkeleton />}>
@@ -36,10 +53,19 @@ export const CatalogPage = ({
                   searchParams={searchParams}
                   fallback={<CatalogSidebarSkeleton />}
                 >
-                  {({ params: { categorySlug } }) => {
+                  {({ params: { categorySlug }, searchParams }) => {
                     const slug = categorySlug?.[0];
+                    const query =
+                      typeof searchParams.q === 'string'
+                        ? searchParams.q
+                        : undefined;
 
-                    return <CatalogSidebar categorySlug={slug} />;
+                    return (
+                      <CatalogSidebar
+                        categorySlug={slug}
+                        query={query}
+                      />
+                    );
                   }}
                 </RoutePropsResolver>
               </aside>
@@ -54,7 +80,7 @@ export const CatalogPage = ({
                     fallback={<ProductCatalogSkeleton />}
                   >
                     {({ params: { categorySlug }, searchParams }) => {
-                      const { page, priceMin, priceMax, characteristics } =
+                      const { page, priceMin, priceMax, characteristics, q } =
                         searchParams;
 
                       const slug = categorySlug?.[0];
@@ -63,6 +89,8 @@ export const CatalogPage = ({
                         categorySlug,
                         searchParams,
                       });
+
+                      const query = typeof q === 'string' ? q : undefined;
 
                       return (
                         <ProductCatalog
@@ -77,6 +105,7 @@ export const CatalogPage = ({
                           }
                           page={Number(page) || undefined}
                           sort={validatedSort}
+                          query={query}
                         />
                       );
                     }}

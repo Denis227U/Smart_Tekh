@@ -48,6 +48,7 @@ export type ProductSort = (typeof VALID_SORT_VALUES)[number];
 
 export interface ProductFilters {
   categorySlug?: string;
+  query?: string;
   priceMin?: number;
   priceMax?: number;
   characteristics?: CharacteristicFilter[];

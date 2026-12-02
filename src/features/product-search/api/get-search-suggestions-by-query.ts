@@ -1,6 +1,7 @@
 import 'server-only';
 
 import { cacheLife, cacheTag } from 'next/cache';
+import { buildProductSearchCondition } from '@/src/entities/product';
 import { prisma, type PrismaProductSelect } from '@/src/shared/api';
 import { SearchSuggestionsDto } from '../model/types';
 
@@ -32,6 +33,8 @@ const fetchCachedSuggestions = async (
   cacheLife('hours');
   cacheTag('catalog-products', 'catalog-categories', 'search-suggestions');
 
+  const searchWhere = buildProductSearchCondition(normalizedQuery);
+
   const [categories, rawBrands, rawProducts] = await Promise.all([
     // 1. Search by category
     prisma.category.findMany({
@@ -60,21 +63,7 @@ const fetchCachedSuggestions = async (
 
     // 3. Search for specific products
     prisma.product.findMany({
-      where: {
-        OR: [
-          { title: { contains: normalizedQuery, mode: 'insensitive' } },
-          { brand: { contains: normalizedQuery, mode: 'insensitive' } },
-          { description: { contains: normalizedQuery, mode: 'insensitive' } },
-          {
-            characteristics: {
-              some: {
-                isSearchable: true,
-                value: { contains: normalizedQuery, mode: 'insensitive' },
-              },
-            },
-          },
-        ],
-      },
+      where: searchWhere ?? {},
       select: searchProductSelect,
       orderBy: [{ stock: 'desc' }, { views: 'desc' }],
       take: 5,

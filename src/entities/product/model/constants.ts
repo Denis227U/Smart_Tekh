@@ -12,3 +12,5 @@ export const VALID_SORT_VALUES = [
   'rating',
   'popular',
 ] as const;
+
+export const DEFAULT_PRODUCTS_PER_PAGE = 9;
