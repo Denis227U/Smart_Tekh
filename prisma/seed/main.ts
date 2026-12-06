@@ -13,6 +13,7 @@ import { categories } from './data/categories';
 import { paymentMethodsData } from './data/payment-methods';
 import { pickupPoints } from './data/pickup-points';
 import { products } from './data/products';
+import { promoBanners } from './data/promo-banners';
 import { dummyReviews } from './data/reviews';
 import { users } from './data/users';
 
@@ -36,7 +37,8 @@ async function main() {
       "product_characteristics",
       "product_reviews",
       "pickup_points",
-      "payment_methods"
+      "payment_methods",
+      "promo_banners"
     RESTART IDENTITY CASCADE;
   `;
 
@@ -294,6 +296,28 @@ async function main() {
 
   console.log(
     `✅ Seeding payment methods finished. Processed ${paymentMethodsCount} payment methods.`,
+  );
+
+  // --- ПРОМО-БАННЕРЫ ---
+  console.log('📦 Seeding promo-banners...');
+  let promoBannersCount = 0;
+
+  for (const pb of promoBanners) {
+    const { image: imageFile, ...pbData } = pb;
+
+    const imageUrl = getAssetUrl(ASSET_PATHS.PROMO_BANNERS, imageFile, false);
+
+    await prisma.promoBanner.create({
+      data: {
+        ...pbData,
+        image: imageUrl,
+      },
+    });
+
+    promoBannersCount++;
+  }
+  console.log(
+    `✅ Seeding promo-banners finished. Processed ${promoBannersCount} promo-banners.`,
   );
 
   console.log('✅ Seeding finished.');
