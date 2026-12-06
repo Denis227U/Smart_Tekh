@@ -1,0 +1,12 @@
+.grid {
+  border-radius: var(--border-radius-m);
+  overflow: hidden;
+
+  @include tablet {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include mobile-s {
+    grid-template-columns: 1fr;
+  }
+}

@@ -14,3 +14,4 @@ export const VALID_SORT_VALUES = [
 ] as const;
 
 export const DEFAULT_PRODUCTS_PER_PAGE = 9;
+export const DEFAULT_SHOWCASE_PRODUCTS_LIMIT = 4;

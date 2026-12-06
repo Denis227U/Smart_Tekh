@@ -55,6 +55,7 @@ export interface ProductFilters {
   sort?: ProductSort;
   page?: number;
   perPage?: number;
+  inStockOnly?: boolean;
 }
 
 export interface Pagination {
