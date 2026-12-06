@@ -1,2 +1,2 @@
 export { CategoryItem } from './ui/category-item';
-export type { CategoryDto } from './model/types';
+export type { CategoryDto, ShowcaseCategoryDto } from './model/types';

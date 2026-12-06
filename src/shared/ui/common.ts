@@ -10,3 +10,4 @@ export * from './route-props-resolver';
 export * from './table';
 export * from './counter';
 export * from './highlight-text';
+export * from './showcase-block';

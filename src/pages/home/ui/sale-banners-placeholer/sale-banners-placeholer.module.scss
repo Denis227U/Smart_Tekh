@@ -1,0 +1,24 @@
+.bannersGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+
+  @include mobile {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}
+
+.bannerStub {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  border: 1px dashed var(--color-gray-40);
+  border-radius: var(--border-radius-m);
+  background-color: #ccc;
+  color: var(--color-black);
+  font-size: 16px;
+  text-align: center;
+  aspect-ratio: 640 / 180;
+}

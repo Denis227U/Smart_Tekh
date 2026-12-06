@@ -26,6 +26,7 @@ export const getProductsByFilters = async (
     sort = 'newest',
     page = 1,
     perPage = DEFAULT_PRODUCTS_PER_PAGE,
+    inStockOnly = false,
   } = filters;
 
   cacheLife('hours');
@@ -36,12 +37,17 @@ export const getProductsByFilters = async (
 
   const conditions: PrismaProductWhereInput[] = [];
 
-  // 1. Filter by category
+  // Filter by category
   if (categorySlug) {
     conditions.push({ category: { slug: categorySlug } });
   }
 
-  // 2. Filter by price
+  // Filter by stock availability
+  if (inStockOnly) {
+    conditions.push({ stock: { gt: 0 } });
+  }
+
+  // Filter by price
   const hasMinPrice = priceMin !== undefined && !Number.isNaN(priceMin);
   const hasMaxPrice = priceMax !== undefined && !Number.isNaN(priceMax);
 
@@ -54,7 +60,7 @@ export const getProductsByFilters = async (
     });
   }
 
-  // 3. Filter by characteristics
+  // Filter by characteristics
   characteristics.forEach(({ name, values }) => {
     if (values.length > 0) {
       conditions.push({

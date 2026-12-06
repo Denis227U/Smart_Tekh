@@ -7,6 +7,10 @@ import {
   ProductGallerySkeleton,
 } from '@/src/widgets/product-gallery';
 import { ProductReviews } from '@/src/widgets/product-reviews';
+import {
+  ProductShowcaseSkeleton,
+  RecommendedShowcase,
+} from '@/src/widgets/product-showcase';
 import { ProductTabs, ProductTabsSkeleton } from '@/src/widgets/product-tabs';
 import { cn } from '@/src/shared/lib';
 import { Container, RoutePropsResolver } from '@/src/shared/ui/common';
@@ -68,7 +72,18 @@ export const ProductPage = ({
         tag='section'
         className={s.section}
       >
-        <div className={s.recommended}>ProductRecommendedList</div>
+        <RoutePropsResolver
+          params={params}
+          searchParams={searchParams}
+          fallback={<ProductShowcaseSkeleton />}
+        >
+          {({ params: { categorySlug, productSlug } }) => (
+            <RecommendedShowcase
+              categorySlug={categorySlug}
+              productSlug={productSlug}
+            />
+          )}
+        </RoutePropsResolver>
       </Container>
     </>
   );

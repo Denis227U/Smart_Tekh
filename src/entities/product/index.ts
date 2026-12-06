@@ -13,4 +13,7 @@ export type {
   ProductImageDto,
   ProductCharacteristicDto,
 } from './model/types.ts';
-export { DEFAULT_PRODUCTS_PER_PAGE } from './model/constants';
+export {
+  DEFAULT_PRODUCTS_PER_PAGE,
+  DEFAULT_SHOWCASE_PRODUCTS_LIMIT,
+} from './model/constants';

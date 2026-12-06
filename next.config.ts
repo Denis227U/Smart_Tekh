@@ -28,6 +28,10 @@ const nextConfig: NextConfig = {
         protocol: 'https',
         hostname: '**.wbbasket.ru', // Allows any WB subdomains
       },
+      {
+        protocol: 'https',
+        hostname: '**.geobasket.ru', // Allows WB geo CDN subdomains
+      },
     ],
   },
 
