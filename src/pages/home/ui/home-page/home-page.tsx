@@ -1,8 +1,8 @@
 import { HeroCarousel } from '@/src/widgets/hero-carousel';
 import {
   BestSellersShowcase,
-  CategoryShowcase,
   NewArrivalsShowcase,
+  RandomCategoryShowcase,
 } from '@/src/widgets/product-showcase';
 import { cn } from '@/src/shared/lib';
 import { Container } from '@/src/shared/ui/common';
@@ -52,20 +52,14 @@ export const HomePage = () => {
         tag='section'
         className={s.section}
       >
-        <CategoryShowcase
-          title='Гироскутеры'
-          categorySlug='giroskuteri'
-        />
+        <RandomCategoryShowcase slot={0} />
       </Container>
 
       <Container
         tag='section'
         className={s.section}
       >
-        <CategoryShowcase
-          title='Аксессуары'
-          categorySlug='aksessuary'
-        />
+        <RandomCategoryShowcase slot={1} />
       </Container>
 
       <Container
@@ -84,10 +78,19 @@ export const HomePage = () => {
         tag='section'
         className={s.section}
       >
-        <CategoryShowcase
-          title='Умные часы'
-          categorySlug='unnie-chasi'
-        />
+        <RandomCategoryShowcase slot={2} />
+      </Container>
+
+      <Container
+        tag='section'
+        className={s.section}
+      >
+        <p>
+          Lorem ipsum, dolor sit amet consectetur adipisicing elit. Voluptatem
+          est expedita perspiciatis, unde, mollitia inventore numquam accusamus
+          porro impedit voluptas delectus earum repudiandae consequatur aperiam.
+          Unde possimus sunt veritatis cum officia molestias est pariatur.
+        </p>
       </Container>
     </>
   );
