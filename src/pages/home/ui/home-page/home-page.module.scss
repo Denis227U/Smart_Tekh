@@ -1,0 +1,49 @@
+.section {
+  padding-block: 40px;
+
+  &:last-child {
+    padding-bottom: 80px;
+  }
+
+  &:empty {
+    display: none;
+  }
+
+  @include mobile {
+    padding-block: 20px;
+
+    &:last-child {
+      padding-bottom: 40px;
+    }
+  }
+}
+
+.hero {
+  --hero-padding-top: #{fluid-to-laptop(20, 12)};
+
+  display: grid;
+  grid-template-columns: var(--width-catalog) minmax(0, 1fr);
+  column-gap: fluid-to-laptop(20, 16);
+  padding-top: var(--hero-padding-top);
+  min-height: calc(524px + 20px);
+
+  @include bp-down(1340px) {
+    min-height: clamp(
+      396px,
+      calc(100vw * (150 / 317) - (28552px / 317)),
+      544px
+    );
+  }
+
+  @include tablet {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 16px;
+    min-height: auto;
+  }
+}
+
+.catalogSpacer {
+  @include tablet {
+    display: none;
+  }
+}
