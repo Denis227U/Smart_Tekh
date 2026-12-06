@@ -6,6 +6,8 @@ import {
 } from '@/src/widgets/product-showcase';
 import { cn } from '@/src/shared/lib';
 import { Container } from '@/src/shared/ui/common';
+import { NewsPlaceholer } from '../news-placeholder/news-placeholder';
+import { SaleBannersPlaceholer } from '../sale-banners-placeholer/sale-banners-placeholer';
 import s from './home-page.module.scss';
 
 export const HomePage = () => {
@@ -40,12 +42,7 @@ export const HomePage = () => {
         tag='section'
         className={s.section}
       >
-        <p>
-          Lorem ipsum, dolor sit amet consectetur adipisicing elit. Voluptatem
-          est expedita perspiciatis, unde, mollitia inventore numquam accusamus
-          porro impedit voluptas delectus earum repudiandae consequatur aperiam.
-          Unde possimus sunt veritatis cum officia molestias est pariatur.
-        </p>
+        <SaleBannersPlaceholer />
       </Container>
 
       <Container
@@ -66,12 +63,7 @@ export const HomePage = () => {
         tag='section'
         className={s.section}
       >
-        <p>
-          Lorem ipsum, dolor sit amet consectetur adipisicing elit. Voluptatem
-          est expedita perspiciatis, unde, mollitia inventore numquam accusamus
-          porro impedit voluptas delectus earum repudiandae consequatur aperiam.
-          Unde possimus sunt veritatis cum officia molestias est pariatur.
-        </p>
+        <SaleBannersPlaceholer />
       </Container>
 
       <Container
@@ -85,12 +77,7 @@ export const HomePage = () => {
         tag='section'
         className={s.section}
       >
-        <p>
-          Lorem ipsum, dolor sit amet consectetur adipisicing elit. Voluptatem
-          est expedita perspiciatis, unde, mollitia inventore numquam accusamus
-          porro impedit voluptas delectus earum repudiandae consequatur aperiam.
-          Unde possimus sunt veritatis cum officia molestias est pariatur.
-        </p>
+        <NewsPlaceholer />
       </Container>
     </>
   );
