@@ -1,0 +1,22 @@
+.titleLines {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.priceLines {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.squareBtn {
+  width: var(--size-button);
+  height: var(--size-button);
+  flex-shrink: 0;
+}
+
+.growBtn {
+  flex: 1;
+  height: var(--size-button);
+}
