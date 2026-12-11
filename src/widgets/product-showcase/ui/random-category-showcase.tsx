@@ -25,7 +25,7 @@ const RandomCategoryAsync = async ({ slot }: RandomCategoryShowcaseProps) => {
 export const RandomCategoryShowcase = ({
   slot,
 }: RandomCategoryShowcaseProps) => (
-  <Suspense fallback={<ProductShowcaseSkeleton />}>
+  <Suspense fallback={<ProductShowcaseSkeleton titleWidth={260} />}>
     <RandomCategoryAsync slot={slot} />
   </Suspense>
 );

@@ -5,6 +5,8 @@ import { getCurrentUser } from '@/src/entities/user/server';
 import { ProductShowcase } from './product-showcase/product-showcase';
 import { ProductShowcaseSkeleton } from './product-showcase-skeleton/product-showcase-skeleton';
 
+const TITLE = 'Рекомендуем';
+
 interface RecommendedShowcaseProps {
   productSlug: string;
   categorySlug: string;
@@ -25,7 +27,7 @@ const RecommendedAsync = async ({
 
   return (
     <ProductShowcase
-      title='Рекомендуем'
+      title={TITLE}
       products={products}
       userId={userId}
     />
@@ -33,7 +35,14 @@ const RecommendedAsync = async ({
 };
 
 export const RecommendedShowcase = (props: RecommendedShowcaseProps) => (
-  <Suspense fallback={<ProductShowcaseSkeleton />}>
+  <Suspense
+    fallback={
+      <ProductShowcaseSkeleton
+        title={TITLE}
+        hideViewAll
+      />
+    }
+  >
     <RecommendedAsync {...props} />
   </Suspense>
 );
