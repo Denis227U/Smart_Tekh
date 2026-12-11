@@ -1,0 +1,67 @@
+.skeleton {
+  --shimmer-color: rgba(255, 255, 255, 0.7);
+
+  position: relative;
+  overflow: hidden;
+  display: block;
+  background-color: var(--color-blue-70);
+  user-select: none;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      var(--shimmer-color) 50%,
+      transparent 100%
+    );
+    animation: shimmer 1.6s infinite ease-in-out;
+  }
+
+  &[data-variant='surface'] {
+    background-color: color-mix(
+      in srgb,
+      var(--color-blue-70) 88%,
+      var(--color-blue-40)
+    );
+  }
+
+  &[data-radius='none'] {
+    border-radius: 0;
+  }
+
+  &[data-radius='xs'] {
+    border-radius: var(--border-radius-xs);
+  }
+
+  &[data-radius='sm'] {
+    border-radius: var(--border-radius);
+  }
+
+  &[data-radius='md'] {
+    border-radius: var(--border-radius-m);
+  }
+
+  &[data-radius='lg'] {
+    border-radius: var(--border-radius-l);
+  }
+
+  &[data-radius='circle'] {
+    border-radius: 50%;
+  }
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton::after {
+    animation: none;
+  }
+}
