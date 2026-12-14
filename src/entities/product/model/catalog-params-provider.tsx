@@ -1,7 +1,7 @@
 'use client';
 
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { PropsWithChildren, startTransition, useState } from 'react';
+import { PropsWithChildren, useState, useTransition } from 'react';
 import { useDebouncedCallback } from 'use-debounce';
 import {
   type CatalogParams,
@@ -22,6 +22,7 @@ export const CatalogParamsProvider = ({ children }: PropsWithChildren) => {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const [isPending, startTransition] = useTransition();
 
   const currentFilters: CatalogParams = {
     priceMin: searchParams?.get('priceMin')
@@ -241,6 +242,7 @@ export const CatalogParamsProvider = ({ children }: PropsWithChildren) => {
     <CatalogParamsContext.Provider
       value={{
         filters,
+        isPending,
         setFilter,
         setPriceRange,
         toggleCharacteristic,

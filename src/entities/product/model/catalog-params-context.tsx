@@ -14,6 +14,7 @@ export interface CatalogParams {
 
 interface CatalogParamsContextValue {
   filters: CatalogParams;
+  isPending: boolean;
   setFilter: <
     K extends Exclude<
       keyof CatalogParams,
