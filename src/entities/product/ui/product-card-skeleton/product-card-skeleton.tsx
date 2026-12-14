@@ -6,7 +6,7 @@ import cardStyles from '../product-card/product-card.module.scss';
 export const ProductCardSkeleton = ({ className }: { className?: string }) => {
   return (
     <div
-      className={cn(cardStyles.card, className)}
+      className={cn(cardStyles.card, s.card, className)}
       aria-hidden='true'
     >
       <div className={cardStyles.header}>
