@@ -1,0 +1,20 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2em;
+}
+
+.line {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.strut {
+  visibility: hidden;
+  user-select: none;
+}
+
+.bar {
+  height: 1em;
+}
