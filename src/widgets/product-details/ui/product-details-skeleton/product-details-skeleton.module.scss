@@ -1,6 +1,14 @@
-.wrapper {
+.discount {
+  grid-column: 2/3;
+  grid-row: 1/2;
+}
+
+.deliveryLines {
   display: flex;
-  justify-content: center;
-  align-items: center;
-  padding-block: 100px;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.prices {
+  row-gap: 8;
 }
