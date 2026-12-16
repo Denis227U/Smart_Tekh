@@ -5,7 +5,6 @@ import {
   useCheckoutPayment,
   useCheckoutRecipient,
 } from '@/src/features/checkout';
-import { Loader } from '@/src/shared/ui/common';
 import { useBuyNowGuard } from '../../model/use-buy-now-guard';
 import { useCheckoutItemsSource } from '../../model/use-checkout-items-source';
 import { useCheckoutSteps } from '../../model/use-checkout-step';
@@ -15,6 +14,7 @@ import { CartItemsStep } from '../steps/cart-items-step/cart-items-step';
 import { DeliveryStep } from '../steps/delivery-step/delivery-step';
 import { PaymentStep } from '../steps/payment-step/payment-step';
 import { RecipientStep } from '../steps/recipient-step/recipient-step';
+import { CheckoutWizardSkeleton } from './checkout-wizard-skeleton';
 import s from './checkout-wizard.module.scss';
 
 export const CheckoutWizard = ({ step }: { step?: string | string[] }) => {
@@ -41,14 +41,7 @@ export const CheckoutWizard = ({ step }: { step?: string | string[] }) => {
   const isCartEmpty = totalCount === 0;
 
   if (isTransitioning) {
-    return (
-      <div className={s.loaderWrapper}>
-        <Loader
-          size='lg'
-          color='dark'
-        />
-      </div>
-    );
+    return <CheckoutWizardSkeleton />;
   }
 
   return (

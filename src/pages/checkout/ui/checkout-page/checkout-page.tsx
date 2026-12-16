@@ -1,6 +1,7 @@
 import {
   CHECKOUT_STEPS,
   CheckoutWizard,
+  CheckoutWizardSkeleton,
   type CheckoutStep,
 } from '@/src/widgets/checkout-wizard';
 import { PageHeader } from '@/src/widgets/page-header';
@@ -20,7 +21,7 @@ export const CheckoutPage = ({
       <RoutePropsResolver
         params={params}
         searchParams={searchParams}
-        fallback={<div>Loading...</div>}
+        fallback={<CheckoutWizardSkeleton />}
       >
         {({ searchParams: { step } }) => {
           const currentStep: CheckoutStep = CHECKOUT_STEPS.includes(
