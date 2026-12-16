@@ -8,6 +8,7 @@ import { Button } from '@/src/shared/ui/client';
 import { HighlightText } from '@/src/shared/ui/common';
 import { useSearchSuggestions } from '../../model/useSearchSuggestions';
 import { ProductSearchCard } from '../product-search-card/product-search-card';
+import { ProductSearchStatus } from '../product-search-status/product-search-status';
 import { SearchForm } from '../search-form/search-form';
 import s from './product-search-box.module.scss';
 
@@ -81,7 +82,7 @@ export function ProductSearchBox({
       {trimmed.length >= 2 && (
         <div className={s.dropdown}>
           {isLoading ? (
-            <div className={s.status}>Поиск...</div>
+            <ProductSearchStatus />
           ) : hasResults ? (
             <>
               {(categories.length > 0 || brands.length > 0) && (
