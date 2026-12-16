@@ -5,9 +5,10 @@ import { type PropsWithChildren, useRef, useState } from 'react';
 import Map, { MapRef } from 'react-map-gl/maplibre';
 import { cn } from '@/src/shared/lib';
 import { Icon } from '@/src/shared/ui/common';
-import { useMapCamera } from '@/src/shared/ui/map/use-map-camera';
-import { useMapExpand } from '@/src/shared/ui/map/use-map-expand';
-import { useMapStyle } from '@/src/shared/ui/map/use-map-style';
+import { MapViewSkeleton } from './map-view-skeleton';
+import { useMapCamera } from './use-map-camera';
+import { useMapExpand } from './use-map-expand';
+import { useMapStyle } from './use-map-style';
 import type { MapViewProps } from './types';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import s from './map-view.module.scss';
@@ -34,6 +35,8 @@ export const MapView = ({
   const { isExpanded, toggleExpanded, closeExpanded } = useMapExpand(mapRef);
   useMapCamera(mapRef, center, zoom);
 
+  const isLoading = !mapStyle || !isTilesLoaded;
+
   return (
     <>
       {isExpanded && (
@@ -44,24 +47,32 @@ export const MapView = ({
         />
       )}
 
-      <div className={cn(s.wrapper, className, isExpanded && s.expanded)}>
-        {(!mapStyle || !isTilesLoaded) && (
-          <div className={s.skeleton}>Загрузка карты...</div>
+      <div
+        className={cn(s.wrapper, className, isExpanded && s.expanded)}
+        data-loading={isLoading || undefined}
+      >
+        {isLoading && (
+          <MapViewSkeleton
+            radius='none'
+            className={s.skeleton}
+          />
         )}
 
-        <button
-          type='button'
-          className={s.expandButton}
-          onClick={toggleExpanded}
-          aria-label={isExpanded ? 'Свернуть карту' : 'Развернуть карту'}
-          title={isExpanded ? 'Свернуть карту' : 'Развернуть карту'}
-        >
-          <Icon
-            name={isExpanded ? 'Collapse' : 'Expand'}
-            size={16}
-            aria-hidden='true'
-          />
-        </button>
+        {!isLoading && (
+          <button
+            type='button'
+            className={s.expandButton}
+            onClick={toggleExpanded}
+            aria-label={isExpanded ? 'Свернуть карту' : 'Развернуть карту'}
+            title={isExpanded ? 'Свернуть карту' : 'Развернуть карту'}
+          >
+            <Icon
+              name={isExpanded ? 'Collapse' : 'Expand'}
+              size={16}
+              aria-hidden='true'
+            />
+          </button>
+        )}
 
         {mapStyle && (
           <Map

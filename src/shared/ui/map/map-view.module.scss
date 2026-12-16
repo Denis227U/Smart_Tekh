@@ -5,8 +5,17 @@
   min-height: 0;
   overflow: hidden;
   border-radius: var(--border-radius-l);
+  clip-path: inset(0 round var(--border-radius-l));
   background-color: var(--color-blue-20);
   isolation: isolate;
+
+  &[data-loading] {
+    background-color: transparent;
+
+    :global(.maplibregl-map) {
+      opacity: 0;
+    }
+  }
 
   canvas {
     filter: sepia(100%) hue-rotate(175deg) saturate(260%) brightness(0.85)
@@ -18,25 +27,7 @@
   position: absolute;
   inset: 0;
   z-index: 5;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(
-    110deg,
-    var(--color-blue-10) 25%,
-    var(--color-blue-20) 50%,
-    var(--color-blue-10) 75%
-  );
-  background-size: 200% 100%;
-  animation: shimmer 1.4s ease-in-out infinite;
-  color: var(--color-blue-70);
-  font-size: 14px;
-}
-
-@keyframes shimmer {
-  to {
-    background-position-x: -200%;
-  }
+  background-color: var(--color-blue-70);
 }
 
 .backdrop {
