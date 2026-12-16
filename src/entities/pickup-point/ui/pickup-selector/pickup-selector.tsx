@@ -1,11 +1,11 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { PickupMap } from '@/src/entities/pickup-point/ui/pickup-map/pickup-map';
 import { CityCode } from '@/src/shared/api/enums';
 import { cn } from '@/src/shared/lib';
 import { FieldRadio } from '@/src/shared/ui/client';
-import { Loader } from '@/src/shared/ui/common';
+import { PickupMap } from '../pickup-map/pickup-map';
+import { PickupSelectorSkeleton } from '../pickup-selector-skeleton/pickup-selector-skeleton';
 import { PickupAddressLabel } from './pickup-address-label';
 import type { PickupPointDto } from '../../model/types';
 import s from './pickup-selector.module.scss';
@@ -39,15 +39,7 @@ export const PickupSelector = ({
   }, [value]);
 
   if (isLoading) {
-    return (
-      <div
-        className={s.loader}
-        style={{ '--pickup-selector-height': height } as React.CSSProperties}
-      >
-        <Loader color='main' />
-        <span>Загрузка списка пунктов выдачи...</span>
-      </div>
-    );
+    return <PickupSelectorSkeleton height={height} />;
   }
 
   const radioOptions = points.map((item) => ({
