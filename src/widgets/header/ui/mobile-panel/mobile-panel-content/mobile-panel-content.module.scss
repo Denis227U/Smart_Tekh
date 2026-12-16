@@ -36,24 +36,30 @@
   column-gap: clamp(0px, calc(100vw * (5 / 33) - (1600px / 33)), 50px);
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding-inline: 4px;
+
   height: 100%;
 }
 
 .item {
   display: flex;
+  flex: 0 1 var(--panel-size);
+  min-width: 0;
 }
 
 .button {
   @include square(var(--panel-size));
 
+  width: 100%;
+  min-width: 0;
+  flex-shrink: 1;
   color: var(--panel-color);
   flex-direction: column;
   justify-content: space-between;
   padding-block: 10px;
-  padding-inline: 0;
+  padding-inline: 2px;
   font-weight: normal;
-  font-size: 14px;
+  font-size: clamp(12px, 3.6vw, 14px);
 
   &[data-active='trigger'] {
     color: var(--color-white);
