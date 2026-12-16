@@ -26,6 +26,7 @@ export const ShowcaseBlock = ({
         <Heading
           tag={titleTag}
           variant='h2'
+          className={s.title}
         >
           {title}
         </Heading>
