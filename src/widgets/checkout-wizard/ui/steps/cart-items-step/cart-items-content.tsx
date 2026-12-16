@@ -17,7 +17,7 @@ export const CartItemsContent = ({
   const { items, isReady, isBuyNow } = useCheckoutItemsSource();
 
   if (!isReady) {
-    return <CartItemsSkeleton />;
+    return <CartItemsSkeleton isCollapsed={isCollapsed} />;
   }
 
   if (!items || items.length === 0) {

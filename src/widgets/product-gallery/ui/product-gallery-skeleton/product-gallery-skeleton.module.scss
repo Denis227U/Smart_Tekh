@@ -1,6 +1,23 @@
-.wrapper {
+.arrow {
+  cursor: default;
+}
+
+.thumbs {
   display: flex;
   justify-content: center;
-  align-items: center;
-  padding-block: 100px;
+  gap: 8px;
+}
+
+.prev {
+  right: calc(50% + #{var(--thumbs-width)} / 2 + 20px);
+}
+
+.next {
+  left: calc(50% + #{var(--thumbs-width)} / 2 + 20px);
+}
+
+.mainGallery {
+  @include tablet {
+    margin-inline: auto;
+  }
 }

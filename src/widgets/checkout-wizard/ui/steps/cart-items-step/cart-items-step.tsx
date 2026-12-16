@@ -20,7 +20,11 @@ export const CartItemsStep = ({
   const { isReady } = useCheckoutItemsSource();
 
   const renderPreview = () => {
-    return <CartItemsContent isCollapsed />;
+    return !isReady ? (
+      <CartItemsSkeleton isCollapsed />
+    ) : (
+      <CartItemsContent isCollapsed />
+    );
   };
 
   return (

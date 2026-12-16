@@ -1,6 +1,15 @@
-.wrapper {
+.tabsList {
+  height: 72px;
+}
+
+.tabItem {
+  padding-inline: 20px;
   display: flex;
-  justify-content: center;
   align-items: center;
-  padding-block: 100px;
+}
+
+.textLines {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }

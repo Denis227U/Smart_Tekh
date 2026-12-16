@@ -36,7 +36,7 @@ const CategoryShowcaseAsync = async ({
 };
 
 export const CategoryShowcase = (props: CategoryShowcaseProps) => (
-  <Suspense fallback={<ProductShowcaseSkeleton />}>
+  <Suspense fallback={<ProductShowcaseSkeleton titleWidth={260} />}>
     <CategoryShowcaseAsync {...props} />
   </Suspense>
 );

@@ -6,6 +6,8 @@ import { ROUTES } from '@/src/shared/routes';
 import { ProductShowcase } from './product-showcase/product-showcase';
 import { ProductShowcaseSkeleton } from './product-showcase-skeleton/product-showcase-skeleton';
 
+const TITLE = 'Хиты продаж';
+
 const BestSellersAsync = async () => {
   const { products } = await getProductsByFilters({
     sort: 'popular',
@@ -18,7 +20,7 @@ const BestSellersAsync = async () => {
 
   return (
     <ProductShowcase
-      title='Хиты продаж'
+      title={TITLE}
       viewAllHref={`${ROUTES.CATALOG.INDEX}?sort=popular`}
       products={products}
       userId={userId}
@@ -28,7 +30,14 @@ const BestSellersAsync = async () => {
 };
 
 export const BestSellersShowcase = () => (
-  <Suspense fallback={<ProductShowcaseSkeleton />}>
+  <Suspense
+    fallback={
+      <ProductShowcaseSkeleton
+        title={TITLE}
+        showStaticViewAll
+      />
+    }
+  >
     <BestSellersAsync />
   </Suspense>
 );

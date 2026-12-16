@@ -1,0 +1,12 @@
+.agreement {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.agreementLines {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}

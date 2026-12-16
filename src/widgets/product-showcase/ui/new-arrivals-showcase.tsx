@@ -6,6 +6,8 @@ import { ROUTES } from '@/src/shared/routes';
 import { ProductShowcase } from './product-showcase/product-showcase';
 import { ProductShowcaseSkeleton } from './product-showcase-skeleton/product-showcase-skeleton';
 
+const TITLE = 'Новинки';
+
 const NewArrivalsAsync = async () => {
   const { products } = await getProductsByFilters({
     sort: 'newest',
@@ -18,7 +20,7 @@ const NewArrivalsAsync = async () => {
 
   return (
     <ProductShowcase
-      title='Новинки'
+      title={TITLE}
       viewAllHref={`${ROUTES.CATALOG.INDEX}?sort=newest`}
       products={products}
       userId={userId}
@@ -27,7 +29,14 @@ const NewArrivalsAsync = async () => {
 };
 
 export const NewArrivalsShowcase = () => (
-  <Suspense fallback={<ProductShowcaseSkeleton />}>
+  <Suspense
+    fallback={
+      <ProductShowcaseSkeleton
+        title={TITLE}
+        showStaticViewAll
+      />
+    }
+  >
     <NewArrivalsAsync />
   </Suspense>
 );

@@ -37,6 +37,10 @@
         margin-inline: auto;
       }
     }
+
+    @include tablet {
+      max-width: 530px;
+    }
   }
 
   .thumbsGallery {
