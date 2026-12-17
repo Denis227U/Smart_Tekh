@@ -50,7 +50,21 @@
   --height-header-top: 80px;
   --height-header-bottom: 60px;
 
-  --width-catalog: #{fluid(310, 124)};
-
   --overlay-dropdown: 99;
+
+  // Hero & catalog dropdown geometry
+  --width-catalog: #{fluid(310, 124)};
+  --hero-padding-top: #{fluid-to-laptop(20, 12)};
+  --hero-column-gap: #{fluid-to-laptop(20, 16)};
+  --hero-aspect-ratio: calc(970 / 524);
+  --hero-content-width: min(
+    calc(100vw - var(--container-padding-x) * 2),
+    var(--container-width)
+  );
+  --hero-carousel-width: calc(
+    var(--hero-content-width) - var(--width-catalog) - var(--hero-column-gap)
+  );
+  --hero-carousel-height: calc(
+    var(--hero-carousel-width) / var(--hero-aspect-ratio)
+  );
 }
