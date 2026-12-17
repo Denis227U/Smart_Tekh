@@ -1,11 +1,31 @@
 import { Suspense } from 'react';
-import { Loader } from '@/src/shared/ui/common';
-import { CatalogDropdownAsync } from './catalog-dropdown-async';
+import { getCategories } from '@/src/entities/category/server';
+import { CatalogDropdownContent } from './catalog-dropdown-content/catalog-dropdown-content';
+import { CatalogDropdownSkeleton } from './catalog-dropdown-skeleton/catalog-dropdown-skeleton';
 
-export const CatalogDropdown = () => {
+export const CatalogDropdownAsync = async ({
+  defaultOpen,
+}: {
+  defaultOpen: boolean;
+}) => {
+  const categories = await getCategories();
+
   return (
-    <Suspense fallback={<Loader size='md' />}>
-      <CatalogDropdownAsync />
+    <CatalogDropdownContent
+      categories={categories}
+      defaultOpen={defaultOpen}
+    />
+  );
+};
+
+export const CatalogDropdown = ({
+  defaultOpen = false,
+}: {
+  defaultOpen: boolean;
+}) => {
+  return (
+    <Suspense fallback={<CatalogDropdownSkeleton defaultOpen={defaultOpen} />}>
+      <CatalogDropdownAsync defaultOpen={defaultOpen} />
     </Suspense>
   );
 };

@@ -1,0 +1,3 @@
+export const CATEGORY_SKELETON_WIDTHS = [
+  110, 145, 95, 160, 130, 155, 120, 135, 90, 125, 100,
+];

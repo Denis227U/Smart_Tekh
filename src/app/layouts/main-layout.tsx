@@ -1,11 +1,15 @@
-import { PropsWithChildren } from 'react';
-import { CatalogDropdown } from '@/src/widgets/catalog-dropdown';
+import { PropsWithChildren, ReactNode } from 'react';
 import { Header } from '@/src/widgets/header';
 
-export const MainLayout = ({ children }: PropsWithChildren) => {
+export const MainLayout = ({
+  children,
+  catalogDropdown,
+}: PropsWithChildren<{
+  catalogDropdown: ReactNode;
+}>) => {
   return (
     <>
-      <Header catalog={<CatalogDropdown />} />
+      <Header catalog={catalogDropdown} />
 
       <main>{children}</main>
 

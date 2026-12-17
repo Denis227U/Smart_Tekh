@@ -1,0 +1,35 @@
+.nav {
+  position: relative;
+}
+
+.triggerGuard {
+  pointer-events: none;
+  user-select: none;
+}
+
+.list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: var(--height-catalog-container);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  &.list {
+    overflow: hidden;
+  }
+
+  @include bp-down(1340px) {
+    height: clamp(396px, calc(100vw * (150 / 317) - (28552px / 317)), 544px);
+  }
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-block: 8px;
+  padding-left: 10px;
+}
