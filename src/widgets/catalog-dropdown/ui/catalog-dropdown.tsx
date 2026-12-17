@@ -1,6 +1,6 @@
 import { Suspense } from 'react';
-import { Loader } from '@/src/shared/ui/common';
 import { CatalogDropdownAsync } from './catalog-dropdown-async';
+import { CatalogDropdownSkeleton } from './catalog-dropdown-skeleton/catalog-dropdown-skeleton';
 
 export const CatalogDropdown = ({
   defaultOpen = false,
@@ -8,7 +8,7 @@ export const CatalogDropdown = ({
   defaultOpen: boolean;
 }) => {
   return (
-    <Suspense fallback={<Loader size='md' />}>
+    <Suspense fallback={<CatalogDropdownSkeleton defaultOpen={defaultOpen} />}>
       <CatalogDropdownAsync defaultOpen={defaultOpen} />
     </Suspense>
   );
