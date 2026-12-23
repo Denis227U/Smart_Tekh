@@ -22,7 +22,6 @@
   --slider-width: clamp(420px, calc(100vw * (55 / 128) - (20px / 1)), 530px);
   --slider-height: clamp(365px, calc(100vw * (95 / 256) - (15px / 1)), 460px);
 
-  padding-block: 40px;
   display: grid;
   grid-template-columns: var(--slider-width) 1fr;
   grid-template-rows: auto auto 1fr;
