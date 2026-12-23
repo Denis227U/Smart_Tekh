@@ -12,3 +12,4 @@ export * from './counter';
 export * from './highlight-text';
 export * from './showcase-block';
 export * from './skeleton';
+export * from './breadcrumbs';

@@ -10,8 +10,10 @@ import {
   ProductCatalogSkeleton,
 } from '@/src/widgets/product-catalog';
 import { CatalogParamsProvider } from '@/src/entities/product';
+import { createBreadcrumbs } from '@/src/shared/lib';
 import { Container, RoutePropsResolver } from '@/src/shared/ui/common';
 import { getValidatedSort } from '../../lib/get-validated-sort';
+import { CatalogHeader } from '../catalog-header/catalog-header';
 import { CatalogPageSkeleton } from '../catalog-page-skeleton/catalog-page-skeleton';
 import s from './catalog-page.module.scss';
 
@@ -24,24 +26,37 @@ export const CatalogPage = ({
 }) => {
   return (
     <>
-      <RoutePropsResolver
-        params={params}
-        searchParams={searchParams}
-        fallback={<PageHeader title='Каталог' />}
-      >
-        {({ searchParams: resolvedSearchParams }) => {
-          const query =
-            typeof resolvedSearchParams.q === 'string'
-              ? resolvedSearchParams.q.trim()
-              : undefined;
+      <Container>
+        <RoutePropsResolver
+          params={params}
+          searchParams={searchParams}
+          fallback={
+            <PageHeader
+              title='Каталог'
+              breadcrumbs={createBreadcrumbs([{ label: 'Каталог' }])}
+            />
+          }
+        >
+          {({
+            params: { categorySlug },
+            searchParams: resolvedSearchParams,
+          }) => {
+            const slug = categorySlug?.[0];
 
-          const pageTitle = query
-            ? `Поиск товаров по запросу «${query}»`
-            : 'Каталог';
+            const query =
+              typeof resolvedSearchParams.q === 'string'
+                ? resolvedSearchParams.q.trim()
+                : undefined;
 
-          return <PageHeader title={pageTitle} />;
-        }}
-      </RoutePropsResolver>
+            return (
+              <CatalogHeader
+                categorySlug={slug}
+                query={query}
+              />
+            );
+          }}
+        </RoutePropsResolver>
+      </Container>
 
       <Container className={s.container}>
         <Suspense fallback={<CatalogPageSkeleton />}>

@@ -6,3 +6,4 @@ export { generateUniqueSlug } from './slugify/generate-unique-slug';
 export { formatToLongDate, serializeDate, formatToTextDate } from './date';
 export { getPluralNoun } from './strings/get-plural-noun';
 export { shuffle } from './array/shuffle';
+export { createBreadcrumbs } from './breadcrumbs/create-breadcrumbs';
