@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import {
   DeliveryPreview,
   ORDER_STATUS_LABELS,
@@ -11,7 +10,6 @@ import {
 } from '@/src/entities/order';
 import { OrderStatus } from '@/src/shared/api/enums';
 import { cn } from '@/src/shared/lib';
-import { ROUTES } from '@/src/shared/routes';
 import { Heading } from '@/src/shared/ui/common';
 import s from './order-details-content.module.scss';
 
@@ -62,18 +60,6 @@ export const OrderDetailsContent = ({
 
       <div className={s.header}>
         <div>
-          {/* <Link
-            href={ROUTES.PROFILE.ORDERS}
-            className={s.backLink}
-          >
-            ← К списку заказов
-          </Link> */}
-          <Link
-            href={ROUTES.MAIN}
-            className={s.backLink}
-          >
-            ← На главную
-          </Link>
           <Heading
             tag='h1'
             variant='h2'

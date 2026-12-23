@@ -1,4 +1,8 @@
-import { Container, Heading } from '@/src/shared/ui/common';
+import {
+  Heading,
+  Breadcrumbs,
+  type BreadcrumbItem,
+} from '@/src/shared/ui/common';
 import type { ReactNode } from 'react';
 import s from './page-header.module.scss';
 
@@ -7,11 +11,16 @@ export const PageHeader = ({
   breadcrumbs,
 }: {
   title?: ReactNode;
-  breadcrumbs?: ReactNode;
+  breadcrumbs?: BreadcrumbItem[];
 }) => {
   return (
-    <Container className={s.container}>
-      {breadcrumbs && <div className={s.breadcrumbs}>breadcrumbs</div>}
+    <div className={s.wrapper}>
+      {breadcrumbs && (
+        <Breadcrumbs
+          className={s.breadcrumbs}
+          items={breadcrumbs}
+        />
+      )}
       {title && (
         <Heading
           tag='h1'
@@ -20,6 +29,6 @@ export const PageHeader = ({
           {title}
         </Heading>
       )}
-    </Container>
+    </div>
   );
 };
