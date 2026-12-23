@@ -1,5 +1,5 @@
 import { Suspense } from 'react';
-import { mapOrderToPreviews } from '@/src/entities/order';
+import { formatOrderNumber, mapOrderToPreviews } from '@/src/entities/order';
 import { getOrderById } from '@/src/entities/order/server';
 import { getCurrentUser } from '@/src/entities/user/server';
 import { formatToLongDate } from '@/src/shared/lib';
@@ -21,7 +21,7 @@ const OrderDetailsAsync = async ({
   }
 
   const order = await getOrderById(orderId, user?.id);
-  const shortOrderId = orderId.slice(-8).toUpperCase();
+  const shortOrderId = formatOrderNumber(orderId);
 
   if (!order) {
     return (
