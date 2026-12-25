@@ -1,4 +1,5 @@
 import { PropsWithChildren } from 'react';
+import { CondensedFooter } from '@/src/widgets/footer';
 import { CondensedHeader } from '@/src/widgets/header';
 
 export const CondensedLayout = ({ children }: PropsWithChildren) => {
@@ -8,9 +9,7 @@ export const CondensedLayout = ({ children }: PropsWithChildren) => {
 
       <main>{children}</main>
 
-      <div style={{ height: '60px', backgroundColor: '#ccc' }}>
-        CondensedFooter
-      </div>
+      <CondensedFooter />
     </>
   );
 };

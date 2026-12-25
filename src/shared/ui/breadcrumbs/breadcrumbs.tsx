@@ -16,8 +16,6 @@ export const Breadcrumbs = ({
 
   const baseUrl = clientEnv.NEXT_PUBLIC_APP_URL.replace(/\/$/, '');
 
-  console.log({ baseUrl });
-
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',

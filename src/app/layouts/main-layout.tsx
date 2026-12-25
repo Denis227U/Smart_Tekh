@@ -1,4 +1,5 @@
 import { PropsWithChildren, ReactNode } from 'react';
+import { Footer } from '@/src/widgets/footer';
 import { Header } from '@/src/widgets/header';
 
 export const MainLayout = ({
@@ -13,7 +14,7 @@ export const MainLayout = ({
 
       <main>{children}</main>
 
-      <div style={{ height: '420px', backgroundColor: '#ccc' }}>Footer</div>
+      <Footer />
     </>
   );
 };

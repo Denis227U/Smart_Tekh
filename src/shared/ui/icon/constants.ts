@@ -19,6 +19,10 @@ import Payment from './icons/payment.svg';
 import Profile from './icons/profile.svg';
 import Register from './icons/register.svg';
 import Search from './icons/search.svg';
+import SocialTelegram from './icons/socials/telegram.svg';
+import SocialVk from './icons/socials/vk.svg';
+import SocialYandexZen from './icons/socials/yandex-zen.svg';
+import SocialYoutube from './icons/socials/youtube.svg';
 import Star from './icons/star.svg';
 
 export const Icons = {
@@ -44,4 +48,8 @@ export const Icons = {
   LogoShort,
   Expand,
   Collapse,
+  SocialTelegram,
+  SocialVk,
+  SocialYandexZen,
+  SocialYoutube,
 };
