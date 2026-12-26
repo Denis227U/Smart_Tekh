@@ -1,10 +1,11 @@
+import { notFound, redirect } from 'next/navigation';
 import { Suspense } from 'react';
 import { formatOrderNumber, mapOrderToPreviews } from '@/src/entities/order';
 import { getOrderById } from '@/src/entities/order/server';
 import { getCurrentUser } from '@/src/entities/user/server';
 import { formatToLongDate } from '@/src/shared/lib';
+import { ROUTES } from '@/src/shared/routes';
 import { OrderDetailsContent } from './order-details-content/order-details-content';
-import { OrderDetailsEmpty } from './order-details-empty/order-details-empty';
 import { OrderDetailsSkeleton } from './order-details-skeleton/order-details-skeleton';
 
 const OrderDetailsAsync = async ({
@@ -17,21 +18,17 @@ const OrderDetailsAsync = async ({
   const user = await getCurrentUser();
 
   if (!user) {
-    return <OrderDetailsEmpty emptyMsg='Вы не авторизованы' />;
+    redirect(ROUTES.MAIN);
   }
 
-  const order = await getOrderById(orderId, user?.id);
-  const shortOrderId = formatOrderNumber(orderId);
+  const order = await getOrderById(orderId, user.id);
 
   if (!order) {
-    return (
-      <OrderDetailsEmpty
-        emptyMsg={`Информация о заказе № ${shortOrderId} не найдена`}
-      />
-    );
+    notFound();
   }
 
   const { delivery, payment, recipient } = mapOrderToPreviews(order);
+  const shortOrderId = formatOrderNumber(orderId);
 
   return (
     <OrderDetailsContent

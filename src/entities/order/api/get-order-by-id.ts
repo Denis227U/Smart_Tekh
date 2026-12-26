@@ -1,8 +1,9 @@
 import 'server-only';
 
+import { cache } from 'react';
 import { prisma } from '@/src/shared/api';
 
-export async function getOrderById(orderId: string, userId: string) {
+export const getOrderById = cache(async (orderId: string, userId: string) => {
   if (!userId) return null;
 
   const order = await prisma.order.findFirst({
@@ -27,4 +28,4 @@ export async function getOrderById(orderId: string, userId: string) {
       productPrice: Number(item.productPrice),
     })),
   };
-}
+});
