@@ -1,3 +1,4 @@
+import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 import {
   CatalogSidebar,
@@ -16,6 +17,14 @@ import { getValidatedSort } from '../../lib/get-validated-sort';
 import { CatalogHeader } from '../catalog-header/catalog-header';
 import { CatalogPageSkeleton } from '../catalog-page-skeleton/catalog-page-skeleton';
 import s from './catalog-page.module.scss';
+
+const resolveCategorySlug = (categorySlug?: string[]) => {
+  if (categorySlug && categorySlug.length > 1) {
+    notFound();
+  }
+
+  return categorySlug?.[0];
+};
 
 export const CatalogPage = ({
   params,
@@ -41,7 +50,7 @@ export const CatalogPage = ({
             params: { categorySlug },
             searchParams: resolvedSearchParams,
           }) => {
-            const slug = categorySlug?.[0];
+            const slug = resolveCategorySlug(categorySlug);
 
             const query =
               typeof resolvedSearchParams.q === 'string'
@@ -69,7 +78,8 @@ export const CatalogPage = ({
                   fallback={<CatalogSidebarSkeleton />}
                 >
                   {({ params: { categorySlug }, searchParams }) => {
-                    const slug = categorySlug?.[0];
+                    const slug = resolveCategorySlug(categorySlug);
+
                     const query =
                       typeof searchParams.q === 'string'
                         ? searchParams.q
@@ -98,7 +108,7 @@ export const CatalogPage = ({
                       const { page, priceMin, priceMax, characteristics, q } =
                         searchParams;
 
-                      const slug = categorySlug?.[0];
+                      const slug = resolveCategorySlug(categorySlug);
 
                       const validatedSort = getValidatedSort({
                         categorySlug,

@@ -1,3 +1,4 @@
+import { notFound } from 'next/navigation';
 import { PageHeader } from '@/src/widgets/page-header';
 import { getCategoryBySlug } from '@/src/entities/category/server';
 import { createBreadcrumbs } from '@/src/shared/lib';
@@ -12,6 +13,10 @@ export const CatalogHeader = async ({
   query?: string;
 }) => {
   const category = categorySlug ? await getCategoryBySlug(categorySlug) : null;
+
+  if (categorySlug && !category) {
+    notFound();
+  }
 
   const breadcrumbs: BreadcrumbItem[] = [
     {

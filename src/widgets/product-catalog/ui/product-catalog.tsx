@@ -1,4 +1,6 @@
+import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
+import { getCategoryBySlug } from '@/src/entities/category/server';
 import type { ProductFilters } from '@/src/entities/product';
 import { DEFAULT_PRODUCTS_PER_PAGE } from '@/src/entities/product';
 import { getProductsByFilters } from '@/src/entities/product/server';
@@ -17,6 +19,13 @@ const ProductCatalogAsync = async ({
   query,
   perPage = DEFAULT_PRODUCTS_PER_PAGE,
 }: ProductFilters) => {
+  if (categorySlug) {
+    const category = await getCategoryBySlug(categorySlug);
+    if (!category) {
+      notFound();
+    }
+  }
+
   const { products, pagination } = await getProductsByFilters({
     categorySlug,
     priceMin,
