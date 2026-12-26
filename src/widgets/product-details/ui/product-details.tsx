@@ -1,3 +1,4 @@
+import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 import { getProductBySlug } from '@/src/entities/product/server';
 import { getCurrentUser } from '@/src/entities/user/server';
@@ -12,7 +13,7 @@ const ProductDetailsAsync = async ({
   const product = await getProductBySlug(productSlug);
   const user = await getCurrentUser();
 
-  if (!product) return <div>Товар не найден</div>;
+  if (!product) return notFound();
 
   return (
     <ProductDetailsContent
