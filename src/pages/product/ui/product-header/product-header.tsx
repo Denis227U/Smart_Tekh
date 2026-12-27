@@ -1,3 +1,4 @@
+import { notFound } from 'next/navigation';
 import { PageHeader } from '@/src/widgets/page-header';
 import { getCategoryBySlug } from '@/src/entities/category/server';
 import { getProductBySlug } from '@/src/entities/product/server';
@@ -11,7 +12,7 @@ export const ProductHeader = async ({
 }) => {
   const product = await getProductBySlug(productSlug);
 
-  if (!product) return null;
+  if (!product) return notFound();
 
   const category = await getCategoryBySlug(product.categorySlug);
 

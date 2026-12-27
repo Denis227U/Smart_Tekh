@@ -1,3 +1,4 @@
+import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 import {
   getProductBySlug,
@@ -17,7 +18,7 @@ const ProductTabsAsync = async ({
   const productCharacteristics =
     await getProductCharacteristicsBySlug(productSlug);
 
-  if (!product) return <div>Товар не найден</div>;
+  if (!product) return notFound();
 
   return (
     <ProductTabsContent

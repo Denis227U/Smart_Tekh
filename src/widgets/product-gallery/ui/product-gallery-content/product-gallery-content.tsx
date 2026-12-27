@@ -1,11 +1,11 @@
 'use client';
 
-import Image from 'next/image';
 import { ProductImageDto } from '@/src/entities/product';
 import {
   Carousel,
   CarouselNavigation,
   CarouselThumbs,
+  SafeImage,
 } from '@/src/shared/ui/client';
 import { Icon } from '@/src/shared/ui/common';
 import { useCarouselThumbsSync } from '../../lib/use-carousel-thumbs-sync';
@@ -73,7 +73,7 @@ export const ProductGalleryContent = ({
               key={image.id}
               className={s.mainSlide}
             >
-              <Image
+              <SafeImage
                 src={image.url}
                 fill
                 alt={image.alt ?? ''}
@@ -105,7 +105,7 @@ export const ProductGalleryContent = ({
                 thumbsCarouselRef.current?.slideTo(index);
               }}
             >
-              <Image
+              <SafeImage
                 src={image.thumbnail ?? image.url}
                 width={52}
                 height={52}
